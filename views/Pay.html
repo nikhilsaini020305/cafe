@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coffee Shop - Payment</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 25px 15px;
+            font-family: Arial, sans-serif;
+            background: #f5efe8;
+            color: #333;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 20px auto;
+            background: white;
+            padding: 28px;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px #00000012;
+        }
+
+        h1 {
+            text-align: center;
+            color: #603813;
+            margin-top: 0;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #777;
+            margin-bottom: 25px;
+        }
+
+        .section {
+            padding: 18px;
+            background: #faf6f1;
+            border-radius: 10px;
+            margin-bottom: 22px;
+        }
+
+        .detail {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 8px 0;
+            border-bottom: 1px solid #eee3d8;
+        }
+
+        .detail span:last-child {
+            text-align: right;
+            overflow-wrap: anywhere;
+        }
+
+        h3 {
+            color: #603813;
+            margin-top: 0;
+        }
+
+        #items {
+            padding-left: 22px;
+            line-height: 1.9;
+        }
+
+        .total {
+            border-top: 2px solid #603813;
+            padding-top: 15px;
+            margin-top: 15px;
+            font-size: 23px;
+            font-weight: bold;
+            color: #603813;
+        }
+
+        .payment-option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 12px 0;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .payment-option:has(input:checked) {
+            border-color: #603813;
+            background: #faf1e8;
+        }
+
+        .payment-option input {
+            accent-color: #603813;
+            width: 18px;
+            height: 18px;
+        }
+
+        .payment-option strong {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .payment-option small {
+            color: #777;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 12px;
+            border: none;
+            border-radius: 8px;
+            background: #603813;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #80552f;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        #message {
+            color: #b00020;
+            text-align: center;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #603813;
+            text-decoration: none;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 20px 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="container">
+        <h1>☕ Coffee Shop</h1>
+        <p class="subtitle">Review your order and select a payment method</p>
+
+        <section class="section">
+            <h3>Booking Details</h3>
+
+            <div class="detail">
+                <span>Customer Name</span>
+                <span id="customer">Loading...</span>
+            </div>
+
+            <div class="detail">
+                <span>Booking Date</span>
+                <span id="date">-</span>
+            </div>
+
+            <div class="detail">
+                <span>Booking Time</span>
+                <span id="time">-</span>
+            </div>
+
+            <div class="detail">
+                <span>People</span>
+                <span id="people">-</span>
+            </div>
+        </section>
+
+        <section class="section">
+            <h3>Order Summary</h3>
+
+            <ul id="items">
+                <li>Loading coffee items...</li>
+            </ul>
+
+            <div class="detail">
+                <span>Total Quantity</span>
+                <span id="quantity">0</span>
+            </div>
+
+            <div class="total">
+                Total Bill: ₹<span id="total">0.00</span>
+            </div>
+        </section>
+
+        <form action="/payment" method="POST" id="paymentForm">
+            <input type="hidden" name="orderId" id="orderId">
+
+            <h3>Select Payment Method</h3>
+
+            <label class="payment-option">
+                <input
+                    type="radio"
+                    name="paymentMethod"
+                    value="UPI"
+                    required
+                >
+                <span>
+                    <strong>📱 UPI Payment</strong>
+                    <small>Choose UPI as your preferred method</small>
+                </span>
+            </label>
+
+            <label class="payment-option">
+                <input
+                    type="radio"
+                    name="paymentMethod"
+                    value="Cash"
+                    required
+                >
+                <span>
+                    <strong>💵 Cash at Coffee Shop</strong>
+                    <small>Pay at the counter</small>
+                </span>
+            </label>
+
+            <label class="payment-option">
+                <input
+                    type="radio"
+                    name="paymentMethod"
+                    value="Card"
+                    required
+                >
+                <span>
+                    <strong>💳 Credit / Debit Card</strong>
+                    <small>Card payment must be completed through a secure gateway</small>
+                </span>
+            </label>
+
+            <p id="message" role="alert"></p>
+
+            <button type="submit" id="confirmButton" disabled>
+                Confirm Order
+            </button>
+        </form>
+
+        <a class="back" href="/Order">← Back to Order Page</a>
+    </main>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const orderId = params.get("orderId");
+
+        const form = document.getElementById("paymentForm");
+        const button = document.getElementById("confirmButton");
+        const message = document.getElementById("message");
+
+        document.getElementById("orderId").value = orderId || "";
+
+        async function loadOrder() {
+            if (!orderId) {
+                message.textContent = "Order ID is missing. Please place your order again.";
+                return;
+            }
+
+            try {
+                const response = await fetch(
+                    "/api/order/" + encodeURIComponent(orderId)
+                );
+
+                const order = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(order.error || "Unable to load the order.");
+                }
+
+                document.getElementById("customer").textContent =
+                    order.fName || "-";
+
+                document.getElementById("date").textContent =
+                    order.date || "-";
+
+                document.getElementById("time").textContent =
+                    order.time || "-";
+
+                document.getElementById("people").textContent =
+                    order.people || "-";
+
+                document.getElementById("quantity").textContent =
+                    order.totalQuantity;
+
+                document.getElementById("total").textContent =
+                    Number(order.total).toFixed(2);
+
+                const list = document.getElementById("items");
+                list.replaceChildren();
+
+                order.items.forEach(item => {
+                    const li = document.createElement("li");
+                    li.textContent = `${item.name} × ${item.quantity}`;
+                    list.appendChild(li);
+                });
+
+                button.disabled = false;
+
+            } catch (error) {
+                message.textContent = error.message;
+                button.disabled = true;
+            }
+        }
+
+        form.addEventListener("submit", event => {
+            const selected = form.querySelector(
+                'input[name="paymentMethod"]:checked'
+            );
+
+            if (!selected || !orderId || button.disabled) {
+                event.preventDefault();
+                message.textContent =
+                    "Please load your order and select a payment method.";
+                return;
+            }
+
+            button.disabled = true;
+            button.textContent = "Submitting Order...";
+        });
+
+        loadOrder();
+    </script>
+</body>
+</html>

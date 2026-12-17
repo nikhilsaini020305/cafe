@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Received - Coffee Shop</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            background: #f5efe8;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 480px;
+            background: white;
+            padding: 40px 25px;
+            border-radius: 18px;
+            text-align: center;
+            box-shadow: 0 8px 30px #00000012;
+        }
+
+        .icon {
+            width: 85px;
+            height: 85px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: #e5f5e8;
+            color: #23823a;
+            font-size: 42px;
+        }
+
+        h1 {
+            color: #603813;
+            margin-bottom: 12px;
+        }
+
+        p {
+            color: #666;
+            line-height: 1.7;
+        }
+
+        .notice {
+            background: #faf6f1;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 22px 0;
+            font-size: 14px;
+        }
+
+        a {
+            display: inline-block;
+            padding: 14px 25px;
+            margin-top: 12px;
+            background: #603813;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        a:hover {
+            background: #80552f;
+        }
+    </style>
+</head>
+
+<body>
+    <main class="card">
+        <div class="icon">✓</div>
+
+        <h1>Order Received!</h1>
+
+        <p>
+            Thank you for choosing our coffee shop.
+            Your order details have been saved successfully.
+        </p>
+
+        <div class="notice">
+            <strong>Payment information</strong>
+            <p>
+                Your selected payment method has been recorded.
+                This page does not mean that an online payment has been completed.
+                Please complete and verify UPI or card payment if applicable.
+                For cash, pay at the shop counter.
+            </p>
+        </div>
+
+        <a href="/">Back to Home</a>
+    </main>
+</body>
+</html>

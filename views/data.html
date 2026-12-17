@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coffee Shop Orders</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 25px;
+      background: #f5eee7;
+      color: #352319;
+      font-family: Arial, sans-serif;
+    }
+
+    h1 { text-align: center; }
+
+    .table-wrap {
+      overflow-x: auto;
+      background: white;
+      border-radius: 12px;
+      padding: 15px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 950px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 12px;
+      border-bottom: 1px solid #eee;
+    }
+
+    th {
+      background: #754323;
+      color: white;
+    }
+
+    button {
+      padding: 10px 16px;
+      margin-bottom: 15px;
+      background: #754323;
+      color: white;
+      border: 0;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h1>☕ Coffee Shop Orders</h1>
+  <button id="refreshButton">Refresh Orders</button>
+  <p id="status" role="status">Loading orders...</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Order ID</th>
+          <th>Customer</th>
+          <th>Phone</th>
+          <th>Coffee</th>
+          <th>Price</th>
+          <th>Quantity</th>
+          <th>Total</th>
+          <th>Payment Method</th>
+          <th>Payment Status</th>
+          <th>Date</th>
+        </tr>
+      </thead>
+      <tbody id="ordersBody"></tbody>
+    </table>
+  </div>
+
+  <script>
+    const body = document.getElementById("ordersBody");
+    const status = document.getElementById("status");
+
+    function addCell(row, value) {
+      const cell = document.createElement("td");
+      cell.textContent = String(value ?? "");
+      row.appendChild(cell);
+    }
+
+    async function loadOrders() {
+      status.textContent = "Loading orders...";
+      body.replaceChildren();
+
+      try {
+        const response = await fetch("/api/orders");
+        const orders = await response.json();
+
+        if (!response.ok) {
+          throw new Error(orders.message || "Unable to load orders.");
+        }
+
+        if (orders.length === 0) {
+          status.textContent = "No orders have been saved yet.";
+          return;
+        }
+
+        for (const order of orders) {
+          const row = document.createElement("tr");
+
+          addCell(row, order.orderId);
+          addCell(row, order.customerName);
+          addCell(row, order.phone);
+          addCell(row, order.coffee);
+          addCell(row, "₹" + order.price);
+          addCell(row, order.quantity);
+          addCell(row, "₹" + order.total);
+          addCell(row, order.paymentMethod);
+          addCell(row, order.paymentStatus);
+          addCell(row, new Date(order.orderDate).toLocaleString());
+
+          body.appendChild(row);
+        }
+
+        status.textContent = "Total orders: " + orders.length;
+      } catch (error) {
+        status.textContent = error.message;
+      }
+    }
+
+    document.getElementById("refreshButton")
+      .addEventListener("click", loadOrders);
+
+    loadOrders();
+  </script>
+</body>
+</html>

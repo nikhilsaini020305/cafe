@@ -1,0 +1,26 @@
+{
+  "name": "cafe",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node index.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "express": "^5.3.0",
+    "express-session": "^1.19.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nikhilsaini020305/cafe.git"
+  },
+  "bugs": {
+    "url": "https://github.com/nikhilsaini020305/cafe/issues"
+  },
+  "homepage": "https://github.com/nikhilsaini020305/cafe#readme"
+}

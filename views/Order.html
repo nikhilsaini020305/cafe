@@ -1,0 +1,500 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="footer.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            color: #ccc;
+            background-color: black;
+        }
+
+        /* Booking form */
+        .booking-container {
+            font-size: 30px;
+            width: 100%;
+            max-width: 700px;
+            margin: 30px auto;
+            padding: 20px 15px 0;
+
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .booking-container h2 {
+            margin: 0 0 15px;
+            padding: 0;
+        }
+
+        .booking-container label {
+            display: block;
+            margin: 0;
+            padding: 0;
+            line-height: 1.2;
+        }
+
+.booking-container input,
+.booking-container select {
+    display: block;
+    width: 50%;
+    justify-self: center;
+    background-color: white;
+    color: black;
+    padding: 14px 10px;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+        }
+
+        /* Reduce the space around Date and Time */
+        .booking-container label[for="date"] {
+            margin-top: 0;
+            margin-bottom: 0;
+        }
+
+        #date {
+            margin: 0;
+        }
+
+        .booking-container label[for="time"] {
+            margin-top: -8px;
+            margin-bottom: 0;
+        }
+
+        #time {
+            margin: 0;
+        }
+
+
+.booking-container button {
+    display: block;
+    width: 20%;
+    justify-self: center;
+
+    background-color: #c8a06c;
+    color: white;
+    padding: 14px 10px;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+        .booking-container button:hover {
+            background-color: #a3794f;
+        }
+
+        a {
+            color: white;
+            text-decoration: none;
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .booking-container {
+                width: 100%;
+                padding: 20px 15px 0;
+                margin: 15px auto;
+                gap: 8px;
+                font-size: 24px;
+            }
+
+            .booking-container h2 {
+                margin-bottom: 12px;
+            }
+
+            .booking-container input,
+            .booking-container select {
+                width: 70%;
+                
+            }
+            .booking-container button{
+                margin: 20px;
+                width: 50%;
+            }
+            .booking-container label[for="time"] {
+                margin-top: -6px;
+            }
+        }
+
+        /* Hide forms until their step is active */
+        #firstForm[hidden],
+        #phoneForm[hidden],
+        #otpForm[hidden],
+        #secondForm[hidden] {
+            display: none !important;
+        }
+
+        /* OTP form: match the existing booking theme */
+        #firstForm {
+            width: 100%;
+            max-width: 700px;
+            margin: 30px auto;
+            padding: 20px 15px;
+            text-align: center;
+        }
+
+        #phoneForm,
+        #otpForm {
+            display: grid;
+            gap: 12px;
+            justify-items: center;
+        }
+
+        #firstForm label {
+            font-size: 24px;
+        }
+
+        #firstForm input {
+            width: min(100%, 350px);
+            padding: 14px 10px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            color: black;
+            background: white;
+        }
+
+        #firstForm button {
+            background: #c8a06c;
+            color: white;
+            padding: 14px 20px;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        #firstForm button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        #status {
+            overflow-wrap: anywhere;
+        }
+
+        #status.success { color: #4ade80; }
+        #status.error { color: #ff7777; }
+
+        .booking-container input[type="hidden"] {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+     <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">The Daily Grind</div>
+
+        <button type="button" class="menu-btn"
+                onclick="toggleMenu()" aria-label="Toggle navigation">
+            ☰
+        </button>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="/">Home</a></li>
+            <li><a href="menu">Menu</a></li>
+            <li><a href="about">About</a></li>
+            <li><a href="contact">Contact</a></li>
+            <li><a href="Order" class="btn-order">Order Online</a></li>
+        </ul>
+</nav>
+   <main class="card" id="firstForm">
+        <h1>OTP Verification</h1>
+
+        <form id="phoneForm">
+
+            <label for="phone">Mobile Number</label>
+            <input
+                id="phone"
+                type="tel"
+                inputmode="numeric"
+                maxlength="10"
+                pattern="[6-9][0-9]{9}"
+                placeholder="Enter 10-digit number"
+                required
+            >
+
+            <button id="sendButton" type="submit">Send OTP</button>
+        </form>
+
+        <form id="otpForm" hidden>
+            <label for="otp">Enter OTP</label>
+            <input
+                id="otp"
+                type="text"
+                inputmode="numeric"
+                maxlength="6"
+                pattern="[0-9]{6}"
+                placeholder="Enter 6-digit OTP"
+                autocomplete="one-time-code"
+                required
+            >
+
+            <button id="verifyButton" type="submit">Verify OTP</button>
+            <button id="changeButton" type="button">Change Number</button>
+        </form>
+
+        <p id="status" role="status" aria-live="polite"></p>
+
+    </main>
+  <form action="/submitA" method="post" class="booking-container" id="secondForm" hidden>
+    <input type="hidden" id="bookingPhone" name="phone">
+    <input type="hidden" id="verificationToken" name="verificationToken">
+    <h2>Book a Table</h2>
+    <label for="fName">Your Name</label>
+    <input type="text" id="fName" name="fName" required>
+    
+
+       <label for="people">Select Number of People:</label>
+  <select id="people" name="people" required>
+    <option>1 Person</option>
+    <option>2 People</option>
+    <option>3 People</option>
+    <option>4 People</option>
+  </select>
+   <label for="date">Select Date:</label>
+  <input type="date" id="date" name="date" required>
+
+<label for="time">Select Time:</label>
+      <input type="time" id="time" name="time"  min="09:00" max="22:00" required>
+
+    <button type="submit">BOOK A TABLE</button>
+    </form>
+ 
+  <br><br>
+  <footer>
+ 
+     <div class="container">
+        <div class="column">
+            <h2>Opening Hours</h2>
+            <ul class="hours-list">
+                <li>Monday <span class="closed">Closed</span></li>
+                <li>Tuesday 9:00 - 22:00</li>
+                <li>Wednesday 9:00 - 22:00</li>
+                <li>Thursday 9:00 - 22:00</li>
+                <li>Friday 9:00 - 1:00</li>
+                <li>Saturday 12:00 - 1:00</li>
+                <li>Sunday 9:00 - 22:00</li>
+            </ul>
+        </div>
+        
+        <div class="column">
+            <h2>Contact Us</h2>
+            <ul class="contact-info">
+                <li><span class="email">barista@qodeinteractive.com</span></li>
+                <li>1-444-123-4559</li>
+                <li>Raymond Boulevard 224, New York</li>
+            </ul>
+            <h2>The Last Standard Post</h2>
+            
+            <form>
+                <input type="email" placeholder="Your E-Mail">
+                <button type="submit">E</button>
+            </form>
+        </div>
+        
+    </div>
+    
+
+<!-- Replace the footer section with the following -->
+<div class="footer">
+    © Qode Interactive &nbsp;|&nbsp; 2017 All Rights Reserved
+    <div style="margin-top:8px;">
+        <a href="https://facebook.com" style="color:#e6e6e6;margin:0 7px;">
+            <i class="fab fa-facebook-f"></i>
+        </a>
+        <a href="https://twitter.com" style="color:#e6e6e6;margin:0 7px;">
+            <i class="fab fa-twitter"></i>
+        </a>
+        <a href="https://instagram.com" style="color:#e6e6e6;margin:0 7px;">
+            <i class="fab fa-instagram"></i>
+        </a>
+    </div>
+    
+</div>
+</footer>
+<script>
+    // 1. Helper function to format the Date object into the required "YYYY-MM-DD" string
+    function formatDate(date) {
+        const year = date.getFullYear();
+        // Month is 0-indexed, so add 1 and pad with zero if needed
+        const month = String(date.getMonth() + 1).padStart(2, '0');
+        // Pad day with zero if needed
+        const day = String(date.getDate()).padStart(2, '0');
+
+        return `${year}-${month}-${day}`;
+    }
+
+    // 2. Main function to set the date range when the page is ready
+    document.addEventListener('DOMContentLoaded', () => {
+        const dateInput = document.getElementById('date');
+        
+        // --- Calculate Today and 5 Days Later ---
+
+        // Get Today's Date
+        const today = new Date();
+        const todayFormatted = formatDate(today);
+
+        // Get the date 5 days from Today
+        const fiveDaysLater = new Date();
+        // Add 5 days to the current date
+        fiveDaysLater.setDate(today.getDate() + 5); 
+        const fiveDaysLaterFormatted = formatDate(fiveDaysLater);
+
+        // --- Automatically Apply the Date Range ---
+        
+        // Sets the earliest selectable date to Today (e.g., "2025-10-26")
+        dateInput.min = todayFormatted;
+
+        // Sets the latest selectable date to 5 days later (e.g., "2025-10-31")
+        dateInput.max = fiveDaysLaterFormatted;
+        
+        // Optional: Pre-select today's date in the input field
+        dateInput.value = todayFormatted;
+
+        console.log(`Booking date range set from ${todayFormatted} to ${fiveDaysLaterFormatted}`);
+    });
+</script>
+<script>
+  // Mobile navigation
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+</script>
+<script>
+        const phoneForm = document.getElementById("phoneForm");
+        const otpForm = document.getElementById("otpForm");
+        const phoneInput = document.getElementById("phone");
+        const otpInput = document.getElementById("otp");
+        const statusBox = document.getElementById("status");
+        const sendButton = document.getElementById("sendButton");
+        const verifyButton = document.getElementById("verifyButton");
+        const changeButton = document.getElementById("changeButton");
+        const firstForm = document.getElementById("firstForm");
+        const secondForm = document.getElementById("secondForm");
+        let verifiedPhone = "";
+
+        function showStatus(message, type = "") {
+            statusBox.textContent = message;
+            statusBox.className = type;
+        }
+
+        async function sendRequest(url, body) {
+            const response = await fetch(url, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(body)
+            });
+
+            const text = await response.text();
+            let result;
+
+            try {
+                result = JSON.parse(text);
+            } catch {
+                throw new Error(
+                    "Unexpected server response. Check server.js and the terminal."
+                );
+            }
+
+            if (!response.ok || !result.success) {
+                throw new Error(result.message || "Request failed.");
+            }
+
+            return result;
+        }
+
+        phoneForm.addEventListener("submit", async event => {
+            event.preventDefault();
+            sendButton.disabled = true;
+            phoneInput.readOnly = true;
+            showStatus("Sending OTP request...");
+
+            try {
+                const result = await sendRequest("/send-otp", {
+                    phone: phoneInput.value.trim()
+                });
+
+                phoneForm.hidden = true;
+                otpForm.hidden = false;
+                otpInput.focus();
+                showStatus(result.message, "success");
+            } catch (error) {
+                showStatus(error.message, "error");
+            } finally {
+                sendButton.disabled = false;
+                if (!phoneForm.hidden) phoneInput.readOnly = false;
+            }
+        });
+
+        otpForm.addEventListener("submit", async event => {
+            event.preventDefault();
+            verifyButton.disabled = true;
+            changeButton.disabled = true;
+            showStatus("Verifying OTP...");
+
+            try {
+                const result = await sendRequest("/verify-otp", {
+                    phone: phoneInput.value.trim(),
+                    otp: otpInput.value.trim()
+                });
+
+                // Only show the booking form after successful server verification.
+                verifiedPhone = phoneInput.value.trim();
+                document.getElementById("bookingPhone").value = verifiedPhone;
+                document.getElementById("verificationToken").value =
+                    result.verificationToken || "";
+
+                firstForm.hidden = true;
+                secondForm.hidden = false;
+                document.getElementById("fName").focus();
+            } catch (error) {
+                showStatus(error.message, "error");
+            } finally {
+                verifyButton.disabled = false;
+                changeButton.disabled = false;
+            }
+        });
+
+        document.getElementById("changeButton").addEventListener("click", () => {
+            otpForm.hidden = true;
+            phoneForm.hidden = false;
+            phoneInput.readOnly = false;
+            otpInput.value = "";
+            showStatus("");
+        });
+    </script>
+<script>
+    // Client-side check only; /submitA must also verify the phone server-side.
+    secondForm.addEventListener("submit", event => {
+        if (!verifiedPhone ||
+            document.getElementById("bookingPhone").value !== verifiedPhone) {
+            event.preventDefault();
+            alert("Please verify your mobile number first.");
+        }
+    });
+</script>
+</body>
+</html>
